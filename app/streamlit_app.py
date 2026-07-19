@@ -23,7 +23,14 @@ import streamlit as st
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
 
+st.set_page_config(page_title="Hormone Journal", page_icon="🌗", layout="centered")
+
 from app import theme  # noqa: E402
+from app.bootstrap import ensure_ready  # noqa: E402
+
+st.markdown(theme.css(), unsafe_allow_html=True)
+ensure_ready()
+
 from src.predict import HormoneInsightModel  # noqa: E402
 
 DEMO_SUBJECT_ID = "demo_user"
@@ -69,9 +76,6 @@ SYMPTOM_OPTIONS = {
     "HRV (ms)": ("hrv_ms", theme.SAGE),
     "BBT (°C)": ("bbt_c", theme.GOLD),
 }
-
-st.set_page_config(page_title="Hormone Journal", page_icon="🌗", layout="centered")
-st.markdown(theme.css(), unsafe_allow_html=True)
 
 # ---------------------------------------------------------------------------
 # Session state
